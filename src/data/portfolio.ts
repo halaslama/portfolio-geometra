@@ -32,25 +32,6 @@ export const portfolio = {
   } as Translated,
 };
 
-export const services: Array<{ title: Translated; description: Translated }> = [
-  {
-    title: { it: 'Rilievi e planimetrie', en: 'Surveys and floor plans' },
-    description: { it: 'Rilievo degli edifici esistenti e restituzione grafica su supporti CAD.', en: 'Surveying existing buildings and producing CAD drawings.' },
-  },
-  {
-    title: { it: 'Pratiche catastali', en: 'Cadastral services' },
-    description: { it: 'Consultazione catastale e preparazione di elaborati tecnici', en: 'Cadastral consultation and preparation of technical documents' },
-  },
-  {
-    title: { it: 'Disegno tecnico', en: 'Technical drawing' },
-    description: { it: 'Disegni 2D/3D, dettagli esecutivi e disegni di strutture e impianti.', en: '2D/3D drawings, execution details and building system drawings.' },
-  },
-  {
-    title: { it: 'Assistenza di cantiere', en: 'Site assistance' },
-    description: { it: 'Controllo della conformità, coordinamento, stati di avanzamento e metrature.', en: 'Conformance control, coordination, progress records and measurements.' },
-  },
-];
-
 export const experiences: Array<{ period: string; role: Translated; organization: string; details: Translated[] }> = [
   {
     period: '05/2025 – oggi',

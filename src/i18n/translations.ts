@@ -12,9 +12,9 @@ export const languageNames: Record<Language, string> = {
 
 export const translations: Record<Language, Record<string, string>> = {
   it: {
-    language: 'Lingua', home: 'Home', profile: 'Profilo', projects: 'Progetti', services: 'Servizi', contact: 'Contatti',
+    language: 'Lingua', home: 'Home', profile: 'Profilo', projects: 'Progetti', contact: 'Contatti',
     discover: 'Scopri i progetti', cvOpen: 'Apri il CV PDF', cvDownload: 'Scarica il CV', demoLabel: 'Progetto dimostrativo',
-    profileEyebrow: 'Profilo professionale', servicesEyebrow: 'Attività professionali', projectsEyebrow: 'Selezione dei lavori',
+    profileEyebrow: 'Profilo professionale', projectsEyebrow: 'Selezione dei lavori',
     contactEyebrow: 'Contatti', experience: 'Esperienze', location: 'Località', presentation: 'Presentazione',
     overview: 'Descrizione', activities: 'Attività svolte', steps: 'Fasi del progetto', links: 'Collegamenti',
     openProject: 'Apri il progetto', plan: 'Consulta la planimetria', presentationLink: 'Vedi la presentazione',
@@ -23,9 +23,9 @@ export const translations: Record<Language, Record<string, string>> = {
     contentFallback: 'Contenuto disponibile nella versione italiana.',
   },
   en: {
-    language: 'Language', home: 'Home', profile: 'Profile', projects: 'Projects', services: 'Services', contact: 'Contact',
+    language: 'Language', home: 'Home', profile: 'Profile', projects: 'Projects', contact: 'Contact',
     discover: 'Explore projects', cvOpen: 'Open CV PDF', cvDownload: 'Download CV', demoLabel: 'Demonstration project',
-    profileEyebrow: 'Professional profile', servicesEyebrow: 'Professional activities', projectsEyebrow: 'Selected work',
+    profileEyebrow: 'Professional profile', projectsEyebrow: 'Selected work',
     contactEyebrow: 'Contact', experience: 'Experience', location: 'Location', presentation: 'Presentation',
     overview: 'Description', activities: 'Activities', steps: 'Project phases', links: 'Links',
     openProject: 'Open project', plan: 'View floor plan', presentationLink: 'View presentation',
@@ -34,9 +34,9 @@ export const translations: Record<Language, Record<string, string>> = {
     contentFallback: 'Content available in the Italian version.',
   },
   fr: {
-    language: 'Langue', home: 'Accueil', profile: 'Profil', projects: 'Projets', services: 'Services', contact: 'Contact',
+    language: 'Langue', home: 'Accueil', profile: 'Profil', projects: 'Projets', contact: 'Contact',
     discover: 'Découvrir les projets', cvOpen: 'Ouvrir le CV PDF', cvDownload: 'Télécharger le CV', demoLabel: 'Projet démonstratif',
-    profileEyebrow: 'Profil professionnel', servicesEyebrow: 'Activités professionnelles', projectsEyebrow: 'Sélection de travaux',
+    profileEyebrow: 'Profil professionnel', projectsEyebrow: 'Sélection de travaux',
     contactEyebrow: 'Contact', experience: 'Expériences', location: 'Localité', presentation: 'Présentation',
     overview: 'Description', activities: 'Activités réalisées', steps: 'Étapes du projet', links: 'Liens',
     openProject: 'Ouvrir le projet', plan: 'Consulter le plan', presentationLink: 'Voir la présentation',
@@ -45,9 +45,9 @@ export const translations: Record<Language, Record<string, string>> = {
     contentFallback: 'Contenu disponible en italien.',
   },
   de: {
-    language: 'Sprache', home: 'Start', profile: 'Profil', projects: 'Projekte', services: 'Leistungen', contact: 'Kontakt',
+    language: 'Sprache', home: 'Start', profile: 'Profil', projects: 'Projekte', contact: 'Kontakt',
     discover: 'Projekte ansehen', cvOpen: 'Lebenslauf PDF öffnen', cvDownload: 'Lebenslauf herunterladen', demoLabel: 'Demoprojekt',
-    profileEyebrow: 'Berufliches Profil', servicesEyebrow: 'Berufliche Tätigkeiten', projectsEyebrow: 'Ausgewählte Arbeiten',
+    profileEyebrow: 'Berufliches Profil', projectsEyebrow: 'Ausgewählte Arbeiten',
     contactEyebrow: 'Kontakt', experience: 'Berufserfahrung', location: 'Ort', presentation: 'Vorstellung',
     overview: 'Beschreibung', activities: 'Durchgeführte Tätigkeiten', steps: 'Projektphasen', links: 'Links',
     openProject: 'Projekt öffnen', plan: 'Grundriss ansehen', presentationLink: 'Präsentation ansehen',
@@ -56,9 +56,9 @@ export const translations: Record<Language, Record<string, string>> = {
     contentFallback: 'Inhalt in italienischer Sprache verfügbar.',
   },
   ar: {
-    language: 'اللغة', home: 'الرئيسية', profile: 'الملف المهني', projects: 'المشاريع', services: 'الخدمات', contact: 'التواصل',
+    language: 'اللغة', home: 'الرئيسية', profile: 'الملف المهني', projects: 'المشاريع', contact: 'التواصل',
     discover: 'استكشف المشاريع', cvOpen: 'افتح السيرة الذاتية PDF', cvDownload: 'حمّل السيرة الذاتية', demoLabel: 'مشروع توضيحي',
-    profileEyebrow: 'الملف المهني', servicesEyebrow: 'الأنشطة المهنية', projectsEyebrow: 'مجموعة مختارة',
+    profileEyebrow: 'الملف المهني', projectsEyebrow: 'مجموعة مختارة',
     contactEyebrow: 'التواصل', experience: 'الخبرات', location: 'المكان', presentation: 'نبذة',
     overview: 'الوصف', activities: 'الأنشطة المنجزة', steps: 'مراحل المشروع', links: 'الروابط',
     openProject: 'افتح المشروع', plan: 'اطلع على المخطط', presentationLink: 'عرض العرض التقديمي',
@@ -67,9 +67,9 @@ export const translations: Record<Language, Record<string, string>> = {
     contentFallback: 'المحتوى متاح بالنسخة الإيطالية.',
   },
   es: {
-    language: 'Idioma', home: 'Inicio', profile: 'Perfil', projects: 'Proyectos', services: 'Servicios', contact: 'Contacto',
+    language: 'Idioma', home: 'Inicio', profile: 'Perfil', projects: 'Proyectos', contact: 'Contacto',
     discover: 'Descubre los proyectos', cvOpen: 'Abrir CV PDF', cvDownload: 'Descargar CV', demoLabel: 'Proyecto demostrativo',
-    profileEyebrow: 'Perfil profesional', servicesEyebrow: 'Actividades profesionales', projectsEyebrow: 'Selección de trabajos',
+    profileEyebrow: 'Perfil profesional', projectsEyebrow: 'Selección de trabajos',
     contactEyebrow: 'Contacto', experience: 'Experiencia', location: 'Ubicación', presentation: 'Presentación',
     overview: 'Descripción', activities: 'Actividades realizadas', steps: 'Fases del proyecto', links: 'Enlaces',
     openProject: 'Abrir el proyecto', plan: 'Consultar la planta', presentationLink: 'Ver la presentación',
@@ -78,9 +78,9 @@ export const translations: Record<Language, Record<string, string>> = {
     contentFallback: 'Contenido disponible en italiano.',
   },
   lb: {
-    language: 'Sprooch', home: 'Heem', profile: 'Profil', projects: 'Projeten', services: 'Servicer', contact: 'Kontakt',
+    language: 'Sprooch', home: 'Heem', profile: 'Profil', projects: 'Projeten', contact: 'Kontakt',
     discover: 'Projeten entdecken', cvOpen: 'CV PDF opmaachen', cvDownload: 'CV eroflueden', demoLabel: 'Demoprojet',
-    profileEyebrow: 'Beruffleche Profil', servicesEyebrow: 'Berufflech Aktivitéiten', projectsEyebrow: 'Ausgewielt Aarbechten',
+    profileEyebrow: 'Beruffleche Profil', projectsEyebrow: 'Ausgewielt Aarbechten',
     contactEyebrow: 'Kontakt', experience: 'Erfarung', location: 'Plaz', presentation: 'Virstellung',
     overview: 'Beschreiwung', activities: 'Ausgefouert Aktivitéiten', steps: 'Projetphasen', links: 'Linken',
     openProject: 'Projet opmaachen', plan: 'Plang ukucken', presentationLink: 'Presentatioun ukucken',

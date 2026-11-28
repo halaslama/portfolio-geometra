@@ -18,7 +18,7 @@ npm run preview
 
 ## Dati modificabili
 
-Modifica i contenuti del cliente, i recapiti, i servizi, le esperienze e i progetti in `src/data/portfolio.ts`.
+Modifica i contenuti del cliente, i recapiti, le esperienze e i progetti in `src/data/portfolio.ts`.
 
 - Le traduzioni dell'interfaccia sono in `src/i18n/translations.ts`.
 - Se una traduzione del cliente manca, il sito usa automaticamente la versione italiana.
@@ -34,6 +34,10 @@ public/images/ritratto.jpeg
 ```
 
 Per sostituirlo, salva il file autorizzato in `public/images/ritratto.jpeg`, oppure cambia il percorso `portrait` in `src/data/portfolio.ts`. Per una versione ottimizzata si consiglia un'immagine WebP in `public/images/ritratto.webp` e il relativo percorso.
+
+## Immagine della sezione iniziale
+
+Lo sfondo della homepage è `public/images/hero-edificio-ftth.jpg`, ricavato dall'area architettonica dell'immagine di riferimento senza testi o pulsanti. Il sito lo carica con il prefisso `import.meta.env.BASE_URL`, quindi funziona anche su GitHub Pages. Per sostituirlo, salva un'immagine autorizzata allo stesso percorso; la griglia CAD, la gru e le linee di fibra ottica restano sovrapposte.
 
 ## Curriculum PDF
 

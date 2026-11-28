@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { languageNames, translations, type Language } from './i18n/translations';
-import { experiences, portfolio, projects, services, text } from './data/portfolio';
+import { experiences, portfolio, projects, text } from './data/portfolio';
 
 const languages = Object.keys(languageNames) as Language[];
 
@@ -58,8 +58,11 @@ function LanguageLayout() {
           <Link className={isHome ? 'nav-active' : undefined} aria-current={isHome ? 'page' : undefined} to={`/${lang}`} onClick={closeMenu}>{t('home')}</Link>
           <a href={`#${lang}-profile`} onClick={(event) => { event.preventDefault(); goToSection('profile'); }}>{t('profile')}</a>
           <a href={`#${lang}-experience`} onClick={(event) => { event.preventDefault(); goToSection('experience'); }}>{t('experience')}</a>
-          <Link className={location.pathname.startsWith(`/${lang}/projects`) ? 'nav-active' : undefined} aria-current={location.pathname.startsWith(`/${lang}/projects`) ? 'page' : undefined} to={`/${lang}/projects`} onClick={closeMenu}>{t('projects')}</Link>
-          <a href={`#${lang}-services`} onClick={(event) => { event.preventDefault(); goToSection('services'); }}>{t('services')}</a>
+          {isHome ? (
+            <a href={`#${lang}-projects`} onClick={(event) => { event.preventDefault(); goToSection('projects'); }}>{t('projects')}</a>
+          ) : (
+            <Link className={location.pathname.startsWith(`/${lang}/projects`) ? 'nav-active' : undefined} aria-current={location.pathname.startsWith(`/${lang}/projects`) ? 'page' : undefined} to={`/${lang}/projects`} onClick={closeMenu}>{t('projects')}</Link>
+          )}
           <a href={`#${lang}-contact`} onClick={(event) => { event.preventDefault(); goToSection('contact'); }}>{t('contact')}</a>
         </nav>
         <label className="language-select">
@@ -110,15 +113,37 @@ function CvButtons({ lang }: { lang: Language }) {
   );
 }
 
+function ProjectCards({ lang }: { lang: Language }) {
+  const t = (key: string) => translations[lang][key];
+  return (
+    <div className="project-grid">
+      {projects.map((project) => (
+        <Link className="project-card" key={project.id} to={`/${lang}/projects/${project.id}`}>
+          <div className="project-visual">
+            {project.image ? <img src={import.meta.env.BASE_URL + project.image.replace(/^\/+/, '')} alt="" /> : <span>{text(project.location, lang) || 'TEK'}</span>}
+          </div>
+          <div className="project-card-body">
+            {project.demo && <p className="demo-label">{t('demoLabel')}</p>}
+            <h2>{text(project.title, lang)}</h2>
+            {project.location && <p>{text(project.location, lang)}</p>}
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 function Home({ lang }: { lang: Language }) {
   const t = (key: string) => translations[lang][key];
   const nameParts = portfolio.name.trim().split(/\s+/);
-  const highlightedName = nameParts.pop() || portfolio.name;
+  const highlightedPartCount = Math.min(2, nameParts.length);
+  const highlightedName = nameParts.slice(-highlightedPartCount).join(' ');
+  const firstName = nameParts.slice(0, -highlightedPartCount).join(' ');
   return (
     <>
       <section className="hero">
         <div className="hero-copy">
-          <h1><span>{nameParts.join(' ')}</span> <span className="name-highlight">{highlightedName}</span></h1>
+          <h1><span>{firstName}</span> <span className="name-highlight">{highlightedName}</span></h1>
           <p className="role">{portfolio.role}</p>
           <div className="hero-summary">
             <div className="intro-copy">
@@ -136,26 +161,50 @@ function Home({ lang }: { lang: Language }) {
             <CvButtons lang={lang} />
           </div>
         </div>
-        <div className="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 620 440" role="presentation">
+        <div
+          className="hero-visual"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-edificio-ftth.jpg")`,
+          }}
+        >
+          <svg className="hero-technical" viewBox="0 0 760 520" role="presentation" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <linearGradient id="building-fill" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stopColor="#27443e" stopOpacity=".84" />
-                <stop offset="1" stopColor="#10221f" stopOpacity=".42" />
-              </linearGradient>
-              <pattern id="blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                <path d="M32 0H0V32" fill="none" stroke="#52dabb" strokeOpacity=".12" strokeWidth="1" />
+              <pattern id="hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M36 0H0V36" fill="none" stroke="#74e8d0" strokeOpacity=".15" strokeWidth="1" />
               </pattern>
+              <filter id="fiber-glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="4" />
+              </filter>
             </defs>
-            <path d="M46 344 310 188l264 102v92H46z" fill="url(#blueprint-grid)" />
-            <path d="M74 338V195l202 42v124H74z" fill="url(#building-fill)" stroke="#59d7b5" strokeOpacity=".8" strokeWidth="2" />
-            <path d="m276 237 211-113v194l-211 43z" fill="#152b27" fillOpacity=".86" stroke="#59d7b5" strokeOpacity=".8" strokeWidth="2" />
-            <path d="m74 195 210-127 203 56-211 113z" fill="#19332d" fillOpacity=".8" stroke="#a8e7d5" strokeOpacity=".76" strokeWidth="2" />
-            <path d="m74 195 202 42 211-113M276 237v125M74 267l202 41 211-41M74 337l202 25 211-43" fill="none" stroke="#9be5d2" strokeOpacity=".56" strokeWidth="1.5" />
-            <path d="M119 204v125m51-114v124m53-113v120m107-90 0 111m56-141v129m54-157v147" fill="none" stroke="#65d9ba" strokeOpacity=".7" strokeWidth="1.5" />
-            <path d="M120 226 225 246m-105 27 105 18m-105 17 105 17m109-57 108-54m-108 83 108-41m-108 70 108-29" fill="none" stroke="#65d9ba" strokeOpacity=".42" strokeWidth="1.5" />
-            <path d="M494 74v267m-38-228h78m-73 0 72-40 61 19m-109-3 109 1m-122 17 143-24m-131 38 133-38" fill="none" stroke="#b6d6cb" strokeOpacity=".65" strokeWidth="1.5" />
-            <path d="M27 369h564M64 385h505" fill="none" stroke="#45c9a7" strokeOpacity=".36" strokeWidth="1" />
+            <path d="M370 28h390v432H370z" fill="url(#hero-grid)" opacity=".72" />
+            <g fill="none" stroke="#a7e4d7" strokeOpacity=".55" strokeWidth="1.2">
+              <path d="M622 24v250m-64-205h135m-116 0 103-61 80 20m-143 22h143m-159 21 175-29m-158 45 158-45" />
+              <path d="M402 86v337m-35-250h355M398 418h350" strokeDasharray="5 8" />
+              <path d="M431 123h282M431 177h282M431 231h282M485 69v326M585 69v326M685 69v326" strokeOpacity=".24" />
+            </g>
+            <g className="fiber-lines" fill="none" stroke="#20e6c1" strokeLinecap="round" strokeWidth="2">
+              <path d="M178 530c68-95 119-116 205-115s126-28 185-82" />
+              <path d="M250 530c49-80 95-99 154-112s107-3 163-47" />
+              <path d="M324 530c31-60 54-84 101-96s88 6 127-39" />
+              <path d="M399 530c19-48 38-71 76-83s67-8 92-41" />
+              <path d="M468 530c10-38 27-58 52-70s42-13 59-34" />
+              <path d="M383 415c-22-29-30-55-23-85m100 3c19-23 27-47 23-76m68-7c-4-25 2-47 19-67" strokeOpacity=".65" />
+            </g>
+            <g className="fiber-points" fill="#8affeb">
+              <circle cx="360" cy="330" r="4" />
+              <circle cx="483" cy="333" r="4" />
+              <circle cx="551" cy="250" r="4" />
+              <circle cx="570" cy="342" r="4" />
+              <circle cx="620" cy="247" r="4" />
+            </g>
+            <g fill="#4ef8d5" filter="url(#fiber-glow)" opacity=".7">
+              <circle cx="360" cy="330" r="7" />
+              <circle cx="483" cy="333" r="7" />
+              <circle cx="551" cy="250" r="7" />
+              <circle cx="570" cy="342" r="7" />
+              <circle cx="620" cy="247" r="7" />
+            </g>
           </svg>
         </div>
       </section>
@@ -183,18 +232,10 @@ function Home({ lang }: { lang: Language }) {
         </div>
       </section>
 
-      <section className="section" id="services">
-        <p className="eyebrow">{t('servicesEyebrow')}</p>
-        <div className="section-heading"><h2>{t('services')}</h2></div>
-        <div className="service-grid">
-          {services.map((service, index) => (
-            <article key={index}>
-              <span className="number">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{text(service.title, lang)}</h3>
-              <p>{text(service.description, lang)}</p>
-            </article>
-          ))}
-        </div>
+      <section className="section projects-home" id="projects">
+        <p className="eyebrow">{t('projectsEyebrow')}</p>
+        <div className="section-heading"><h2>{t('projects')}</h2></div>
+        <ProjectCards lang={lang} />
       </section>
 
       <section className="section" id="contact">
@@ -219,20 +260,7 @@ function ProjectsPage({ lang }: { lang: Language }) {
     <section className="section projects-page">
       <p className="eyebrow">{t('projectsEyebrow')}</p>
       <div className="section-heading"><h1>{t('projects')}</h1></div>
-      <div className="project-grid">
-        {projects.map((project) => (
-          <Link className="project-card" key={project.id} to={`/${lang}/projects/${project.id}`}>
-            <div className="project-visual">
-              {project.image ? <img src={import.meta.env.BASE_URL + project.image.replace(/^\/+/, '')} alt="" /> : <span>{text(project.location, lang) || 'TEK'}</span>}
-            </div>
-            <div className="project-card-body">
-              {project.demo && <p className="demo-label">{t('demoLabel')}</p>}
-              <h2>{text(project.title, lang)}</h2>
-              {project.location && <p>{text(project.location, lang)}</p>}
-            </div>
-          </Link>
-        ))}
-      </div>
+      <ProjectCards lang={lang} />
     </section>
   );
 }
