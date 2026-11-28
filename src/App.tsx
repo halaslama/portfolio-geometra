@@ -85,7 +85,8 @@ function LanguageLayout() {
 
 function CvButtons({ lang }: { lang: Language }) {
   const t = (key: string) => translations[lang][key];
-  const cv = portfolio.cv[lang] || portfolio.cv.it;
+  const cvPath = portfolio.cv[lang] || portfolio.cv.it;
+  const cv = cvPath ? import.meta.env.BASE_URL + cvPath.replace(/^\/+/, '') : undefined;
   if (!cv) return null;
   const italianFallback = lang !== 'it' && !portfolio.cv[lang];
   return (
