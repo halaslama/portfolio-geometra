@@ -21,6 +21,7 @@ function LanguageLayout() {
   const lang = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
+  const isHome = location.pathname === `/${lang}`;
   const t = (key: string) => translations[lang][key] || key;
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -46,16 +47,18 @@ function LanguageLayout() {
       <a className="skip-link" href="#main-content">{lang === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
       <header className="site-header">
         <Link className="brand" to={`/${lang}`} aria-label={portfolio.name} onClick={closeMenu}>
-          <span>TEK</span>
+          <span className="brand-mark">TE</span>
+          <span className="brand-name">{portfolio.name}</span>
         </Link>
         <button className="menu-button" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>
           <span /><span />
           <span className="sr-only">Menu</span>
         </button>
-        <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label={t('language')}>
-          <Link to={`/${lang}`} onClick={closeMenu}>{t('home')}</Link>
+        <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label={lang === 'it' ? 'Navigazione principale' : 'Main navigation'}>
+          <Link className={isHome ? 'nav-active' : undefined} aria-current={isHome ? 'page' : undefined} to={`/${lang}`} onClick={closeMenu}>{t('home')}</Link>
           <a href={`#${lang}-profile`} onClick={(event) => { event.preventDefault(); goToSection('profile'); }}>{t('profile')}</a>
-          <Link to={`/${lang}/projects`} onClick={closeMenu}>{t('projects')}</Link>
+          <a href={`#${lang}-experience`} onClick={(event) => { event.preventDefault(); goToSection('experience'); }}>{t('experience')}</a>
+          <Link className={location.pathname.startsWith(`/${lang}/projects`) ? 'nav-active' : undefined} aria-current={location.pathname.startsWith(`/${lang}/projects`) ? 'page' : undefined} to={`/${lang}/projects`} onClick={closeMenu}>{t('projects')}</Link>
           <a href={`#${lang}-services`} onClick={(event) => { event.preventDefault(); goToSection('services'); }}>{t('services')}</a>
           <a href={`#${lang}-contact`} onClick={(event) => { event.preventDefault(); goToSection('contact'); }}>{t('contact')}</a>
         </nav>
@@ -65,6 +68,15 @@ function LanguageLayout() {
             {languages.map((item) => <option key={item} value={item}>{languageNames[item]}</option>)}
           </select>
         </label>
+        {(portfolio.cv[lang] || portfolio.cv.it) && (
+          <a
+            className="header-cv"
+            href={import.meta.env.BASE_URL + (portfolio.cv[lang] || portfolio.cv.it)!.replace(/^\/+/, '')}
+            download
+          >
+            <span aria-hidden="true">↓</span>{t('cvDownload')}
+          </a>
+        )}
       </header>
 
       <main id="main-content">
@@ -100,24 +112,52 @@ function CvButtons({ lang }: { lang: Language }) {
 
 function Home({ lang }: { lang: Language }) {
   const t = (key: string) => translations[lang][key];
+  const nameParts = portfolio.name.trim().split(/\s+/);
+  const highlightedName = nameParts.pop() || portfolio.name;
   return (
     <>
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">{portfolio.location}</p>
-          <h1>{portfolio.name}</h1>
+          <h1><span>{nameParts.join(' ')}</span> <span className="name-highlight">{highlightedName}</span></h1>
           <p className="role">{portfolio.role}</p>
-          <p className="intro">{text(portfolio.presentation, lang)}</p>
+          <div className="hero-summary">
+            <div className="intro-copy">
+              <p className="intro">{text(portfolio.presentation, lang)}</p>
+              {portfolio.location && <p className="hero-location"><span aria-hidden="true">⌖</span>{portfolio.location}</p>}
+            </div>
+            {portfolio.portrait && (
+              <figure className="portrait">
+                <img src={import.meta.env.BASE_URL + portfolio.portrait.replace(/^\/+/, '')} alt={portfolio.name} />
+              </figure>
+            )}
+          </div>
           <div className="hero-actions">
             <Link className="button button-primary" to={`/${lang}/projects`}>{t('discover')}</Link>
             <CvButtons lang={lang} />
           </div>
         </div>
-        {portfolio.portrait && (
-          <figure className="portrait">
-            <img src={import.meta.env.BASE_URL + portfolio.portrait.replace(/^\/+/, '')} alt={portfolio.name} />
-          </figure>
-        )}
+        <div className="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 620 440" role="presentation">
+            <defs>
+              <linearGradient id="building-fill" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stopColor="#27443e" stopOpacity=".84" />
+                <stop offset="1" stopColor="#10221f" stopOpacity=".42" />
+              </linearGradient>
+              <pattern id="blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M32 0H0V32" fill="none" stroke="#52dabb" strokeOpacity=".12" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <path d="M46 344 310 188l264 102v92H46z" fill="url(#blueprint-grid)" />
+            <path d="M74 338V195l202 42v124H74z" fill="url(#building-fill)" stroke="#59d7b5" strokeOpacity=".8" strokeWidth="2" />
+            <path d="m276 237 211-113v194l-211 43z" fill="#152b27" fillOpacity=".86" stroke="#59d7b5" strokeOpacity=".8" strokeWidth="2" />
+            <path d="m74 195 210-127 203 56-211 113z" fill="#19332d" fillOpacity=".8" stroke="#a8e7d5" strokeOpacity=".76" strokeWidth="2" />
+            <path d="m74 195 202 42 211-113M276 237v125M74 267l202 41 211-41M74 337l202 25 211-43" fill="none" stroke="#9be5d2" strokeOpacity=".56" strokeWidth="1.5" />
+            <path d="M119 204v125m51-114v124m53-113v120m107-90 0 111m56-141v129m54-157v147" fill="none" stroke="#65d9ba" strokeOpacity=".7" strokeWidth="1.5" />
+            <path d="M120 226 225 246m-105 27 105 18m-105 17 105 17m109-57 108-54m-108 83 108-41m-108 70 108-29" fill="none" stroke="#65d9ba" strokeOpacity=".42" strokeWidth="1.5" />
+            <path d="M494 74v267m-38-228h78m-73 0 72-40 61 19m-109-3 109 1m-122 17 143-24m-131 38 133-38" fill="none" stroke="#b6d6cb" strokeOpacity=".65" strokeWidth="1.5" />
+            <path d="M27 369h564M64 385h505" fill="none" stroke="#45c9a7" strokeOpacity=".36" strokeWidth="1" />
+          </svg>
+        </div>
       </section>
 
       <section className="section" id="profile">
@@ -129,7 +169,7 @@ function Home({ lang }: { lang: Language }) {
           <p>{text(portfolio.presentation, lang)}</p>
           <div>
             <h3>{t('experience')}</h3>
-            <div className="timeline">
+            <div className="timeline" id="experience">
               {experiences.map((item) => (
                 <article key={`${item.period}-${item.organization}`}>
                   <span className="period">{item.period}</span>
